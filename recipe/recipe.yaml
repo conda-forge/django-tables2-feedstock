@@ -1,17 +1,15 @@
 schema_version: 1
 
 context:
-  name: django-tables2
-  version: "3.0.0"
-  python_min: "3.10"
+  version: "3.0.1"
 
 package:
-  name: ${{ name|lower }}
+  name: django-tables2
   version: ${{ version }}
 
 source:
   url: https://github.com/jieter/django-tables2/archive/v${{ version }}.tar.gz
-  sha256: cf39a68df4a688e805e91b0aaf0470dc2ec8806d04a2b39a67331ad39870d501
+  sha256: c7d9a1e9055ef36763c7d5909f9f0657179532f010eb22e38d80e9360285dc1d
 
 build:
   number: 0
@@ -21,7 +19,6 @@ build:
 requirements:
   host:
     - python ${{ python_min }}.*
-    - setuptools
     - pip
     - hatchling
   run:
@@ -39,6 +36,20 @@ tests:
         - python ${{ python_min }}.*
     script:
       - python -c "import django; from django.conf import settings; settings.configure(); django.setup(); import django_tables2"
+  - script:
+      - python manage.py test
+    requirements:
+      run:
+        - lxml
+        - openpyxl
+        - pytz
+        - tablib
+        - django-filter
+        - psycopg2
+    files:
+      source:
+        - tests/
+        - manage.py
 
 about:
   license: BSD-2-Clause
