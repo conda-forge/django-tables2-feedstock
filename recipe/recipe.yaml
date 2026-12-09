@@ -1,0 +1,65 @@
+schema_version: 1
+
+context:
+  version: "3.0.1"
+
+package:
+  name: django-tables2
+  version: ${{ version }}
+
+source:
+  url: https://github.com/jieter/django-tables2/archive/v${{ version }}.tar.gz
+  sha256: c7d9a1e9055ef36763c7d5909f9f0657179532f010eb22e38d80e9360285dc1d
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - django >=4.2
+
+tests:
+  - python:
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - '*'
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+    script:
+      - python -c "import django; from django.conf import settings; settings.configure(); django.setup(); import django_tables2"
+  - script:
+      - python manage.py test
+    requirements:
+      run:
+        - lxml
+        - openpyxl
+        - pytz
+        - tablib
+        - django-filter
+        - psycopg2
+    files:
+      source:
+        - tests/
+        - manage.py
+
+about:
+  license: BSD-2-Clause
+  license_file: LICENSE
+  summary: django-tables2 simplifies the task of turning sets of data into HTML tables.
+  homepage: https://github.com/jieter/django-tables2
+  repository: https://github.com/jieter/django-tables2
+  documentation: https://django-tables2.readthedocs.io/en/latest/
+
+extra:
+  recipe-maintainers:
+    - gscoppino
+    - miguelgomezgomez
